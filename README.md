@@ -3,7 +3,7 @@
 Your helpers get exactly the rights they need, and not one more. Out of the box somebody on a Pterodactyl panel is either a full
 administrator or nobody. Staff adds what lies between: roles.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The roles of a panel, with their people and places](art/page.webp)
 
@@ -103,15 +103,15 @@ Console, files and the other pages of the server open as far as the role goes.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/staff/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/staff/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/staff
+    blx install https://github.com/bloxent/staff
 
 Then: Admin, Staff. Take a ready role, look through its rights, save, and give it to somebody under *People*. Only administrators see
 this page, and only in the browser: an API key cannot hand out roles.
@@ -180,13 +180,13 @@ Nothing. Two mails go through the mail settings of your panel: the one before a 
 
 ## Removing it
 
-    byp remove staff
+    blx remove staff
 
 **All roles are deleted, and nobody has one after a new install.** Everybody is again what they were before: administrator, owner, invited or
 nobody. Consoles that helpers have open are closed. The entries in the activity log stay, they belong to the panel.
 
 Remove it while it is on. If you switch it off first, it cannot clean up: consoles are closed, but the tables `staff_roles` and
-`staff_members` stay, and the same people have their roles again after a new install. `byp` says so when it happens.
+`staff_members` stay, and the same people have their roles again after a new install. `blx` says so when it happens.
 
 ## Development
 
@@ -202,7 +202,7 @@ it is, and runs in parts: `php tests/routes.php helper look`.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 ## Licence
@@ -216,3 +216,5 @@ Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zr
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
