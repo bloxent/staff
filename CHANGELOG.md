@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Fixed: when a browser called itself something unreadable, a helper could change something and the activity log had no entry of it. Now every such change stands in the log. Nobody could do more than their role allows
+
 ## 1.0.3
 
 - Byteprint is called Bloxent now, and its command `byp` is `blx`. Only the name changes: your settings and your data stay as they are

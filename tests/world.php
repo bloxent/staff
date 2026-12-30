@@ -142,13 +142,14 @@ final class World
     private static ?array $binders = null;
 
     /** @param array<string, mixed> $body */
-    public function ask(?User $user, string $method, string $path, array $body = [], ?string $key = null, array $session = []): Symfony\Component\HttpFoundation\Response
+    public function ask(?User $user, string $method, string $path, array $body = [], ?string $key = null, array $session = [], array $more = []): Symfony\Component\HttpFoundation\Response
     {
         $server = ['HTTP_ACCEPT' => 'application/json', 'CONTENT_TYPE' => 'application/json', 'HTTP_HOST' => parse_url(config('app.url'), PHP_URL_HOST), 'HTTP_REFERER' => config('app.url').'/', 'HTTP_ORIGIN' => config('app.url')];
         if ($key !== null) {
             $server['HTTP_AUTHORIZATION'] = "Bearer $key";
             unset($server['HTTP_REFERER'], $server['HTTP_ORIGIN']);
         }
+        $server = $more + $server;
         $request = Request::create($path, $method, $method === 'GET' ? $body : [], [], [], $server, $method === 'GET' ? null : json_encode((object) $body));
         // The panel's client routes teach the router to read {user} and {server} differently. One process per request forgets that, this one must too.
         $router = $this->app['router'];
@@ -157,6 +158,8 @@ final class World
         $this->app->instance('request', $request);
         $this->app['auth']->forgetGuards();
         $this->app->forgetScopedInstances();
+        // The log keeps the request it was made with. Without this every entry would come from the first browser of the test.
+        Pterodactyl\Facades\Activity::clearResolvedInstance(Pterodactyl\Services\Activity\ActivityLogService::class);
         $store = $this->app['session']->driver();
         $store->flush();
         if ($user !== null) {

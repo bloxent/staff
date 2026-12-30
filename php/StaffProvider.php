@@ -6,6 +6,7 @@ namespace Staff;
 
 use Illuminate\Auth\Events\Authenticated;
 use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Routing\Router;
@@ -31,6 +32,7 @@ final class StaffProvider extends ExtensionProvider
     public function boot(): void
     {
         Named::orStop($this->id(), $this->extensionPath());
+        $this->app->make(Kernel::class)->prependMiddleware(ReadableBrowser::class);
         $this->loadExtensionTranslations();
         // The sentences for the activity log of the panel, which only reads its own files.
         $loader = $this->app->make('translator')->getLoader();

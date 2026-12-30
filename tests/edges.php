@@ -139,6 +139,22 @@ $w->server->refresh()->update(['status' => null]);
 $is('the page knows which', collect([$own->id, $w->far->id])->sort()->values()->all(), (function (array $ids): array { sort($ids); return $ids; })($data($w->ask($w->helper, 'GET', '/api/client/extensions/staff'))['role']['theirs'] ?? []));
 Subuser::query()->where('user_id', $w->helper->id)->delete();
 
+// ---------- A browser with a name no database takes: what is changed is written down all the same ----------
+foreach (['broken bytes' => "\xFF\xFEBrowser", 'half a letter' => "Browser \xC3", 'an ordinary name' => 'Brówser 1.0 متصفح'] as $what => $name) {
+    // A letter can go to the same person only once a minute, so each name writes to somebody else.
+    $to = $w->person('letter', false);
+    foreach (['suspension' => ["/api/admin/servers/{$w->server->id}/suspension", ['suspended' => true]], 'password letter' => ["/api/client/extensions/staff/people/{$to->id}/password", []]] as $deed => [$path, $body]) {
+        $w->server->refresh()->update(['status' => null]);
+        $before = (int) ActivityLog::query()->max('id');
+        $is("$what, $deed: goes through", 204, $w->ask($w->helper, 'POST', $path, $body, null, [], ['HTTP_USER_AGENT' => $name])->getStatusCode());
+        $entries = ActivityLog::query()->where('id', '>', $before)->where('actor_id', $w->helper->id)->get();
+        $is("$what, $deed: is in the log with the role", true, $entries->contains(fn (ActivityLog $one): bool => $one->properties->get('staff_role') === $role->name));
+        $is("$what, $deed: under a name that can be read", true, $entries->every(fn (ActivityLog $one): bool => mb_check_encoding((string) $one->properties->get('useragent', ''), 'UTF-8')));
+    }
+}
+$is('an ordinary name stays as it is', 'Brówser 1.0 متصفح', $entries->first()?->properties->get('useragent'));
+$w->server->refresh()->update(['status' => null]);
+
 // ---------- Searching without the right to see people ----------
 $find = fn (string $text): array => array_column(array_column($data($w->ask($w->helper, 'GET', '/api/admin/servers?filter[*]='.urlencode($text)))['data'] ?? [], 'attributes'), 'id');
 $w->server->update(['description' => 'Words of the owner '.getmypid()]);
